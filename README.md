@@ -20,6 +20,8 @@ pnpm build
 | Colores de la escena 3D, claro y oscuro | `src/scripts/world/palette.ts` |
 | Zonas 3D (una por sección, mismo índice) | `src/scripts/world/world.ts` |
 | Recorrido de la cámara, scroll y tema | `src/scripts/world/main.ts` (`SHOTS`, `DWELL`) |
+| Logo, favicon, imagen para redes | `src/components/Logo.astro`, `public/`, guía en `docs/marca.md` |
+| SEO (meta, Open Graph, JSON-LD) | `src/layouts/Layout.astro`, dominio en `astro.config.mjs` |
 
 Agregar una sección: una entrada en `sections.ts`, una zona en `ZONES` + un método en `world.ts`, y un encuadre en `SHOTS`.
 

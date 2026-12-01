@@ -1,0 +1,15 @@
+{
+  "name": "El Buscador — Analizador de disco para Windows",
+  "short_name": "El Buscador",
+  "description": "Analizador de disco gratis y open source para Windows.",
+  "lang": "es-MX",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#0f1115",
+  "background_color": "#0f1115",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

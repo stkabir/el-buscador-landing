@@ -1,0 +1,14 @@
+---
+// Símbolo de El Buscador: del mapa de bloques se levanta uno (el espacio que recuperas).
+// Usa currentColor; el tamaño y color vienen por class.
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg viewBox="0 0 256 256" class={className} fill="currentColor" aria-hidden="true">
+  <rect x="32" y="72" width="104" height="152" rx="12"></rect>
+  <rect x="148" y="148" width="76" height="76" rx="12"></rect>
+  <rect x="160" y="32" width="64" height="64" rx="12" transform="rotate(15 192 64)"></rect>
+</svg>

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Logo from '../components/Logo.astro';
 import { sections, REPO, DOWNLOAD } from '../data/sections';
 import credits from '../data/model-credits.json';
 
@@ -11,8 +12,8 @@ const toneClass = {
 ---
 
 <Layout
-  title="El Buscador · Mira qué ocupa tu disco"
-  description="Analizador de disco para Windows, gratis y open source. Te muestra lo que más pesa y te explica qué puedes borrar con seguridad."
+  title="El Buscador — Analizador de disco gratis para Windows"
+  description="Analizador de disco gratis y open source para Windows. Ve qué ocupa tu disco, encuentra duplicados y node_modules, y libera espacio sin borrar nada por error."
 >
   <!-- Mundo 3D -->
   <canvas id="world" class="fixed inset-0 h-dvh w-full touch-pan-y" aria-hidden="true"></canvas>
@@ -30,11 +31,7 @@ const toneClass = {
     class="fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-4 px-4 pt-[max(env(safe-area-inset-top),1rem)] pb-3 sm:px-8"
   >
     <a href="#inicio" class="flex items-center gap-2.5 font-semibold tracking-tight" data-goto="0">
-      <svg viewBox="0 0 100 100" class="size-7 text-accent" aria-hidden="true">
-        <rect x="14" y="14" width="44" height="72" rx="7" fill="currentColor"></rect>
-        <rect x="64" y="14" width="22" height="42" rx="6" fill="currentColor" opacity=".7"></rect>
-        <rect x="64" y="62" width="22" height="24" rx="6" fill="currentColor" opacity=".4"></rect>
-      </svg>
+      <Logo class="size-7 text-accent" />
       <span>El Buscador</span>
     </a>
     <nav class="flex items-center gap-2">
@@ -177,11 +174,7 @@ const toneClass = {
   <footer class="relative z-[25] border-t border-line bg-bg px-4 py-12 sm:px-8">
     <div class="mx-auto flex max-w-5xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
       <div class="flex items-center gap-3">
-        <svg viewBox="0 0 100 100" class="size-6 text-accent" aria-hidden="true">
-          <rect x="14" y="14" width="44" height="72" rx="7" fill="currentColor"></rect>
-          <rect x="64" y="14" width="22" height="42" rx="6" fill="currentColor" opacity=".7"></rect>
-          <rect x="64" y="62" width="22" height="24" rx="6" fill="currentColor" opacity=".4"></rect>
-        </svg>
+        <Logo class="size-6 text-accent" />
         <p class="text-sm text-muted">El Buscador · Hecho con Go y Wails · Licencia GPL-3.0</p>
       </div>
       <div class="flex gap-5 text-sm">
