@@ -8,8 +8,8 @@ import { CRATE_Y, spurFrame } from '../factory/conveyor';
 import { BOX, BOX_H, ik2, station } from '../factory/station';
 
 // ---------- 2 · nave de clasificación: brazos robot apilan torres por peso ----------
-export function zoneMap(k: Kit): Zone {
-  const dep = department(k, 2, 'Nave 2 · Clasificación', 'lo pesado, a la vista');
+export function zoneMap(k: Kit, i: number): Zone {
+  const dep = department(k, i, `Nave ${i} · Clasificación`, 'lo pesado, a la vista');
   const { g } = dep;
   const S = 46;
   const named: [string, string, number][] = [
@@ -54,8 +54,8 @@ export function zoneMap(k: Kit): Zone {
 
   // ---------- estación de primer plano: brazo que clasifica la caja en su pallet ----------
   const T = 4.2;
-  const sx = spurFrame(2).mid;
-  const st = station(k, g, 2, { T, hold: 0.45 * T, out: 0.01, stop: sx });
+  const sx = spurFrame(i).mid;
+  const st = station(k, g, i, { T, hold: 0.45 * T, out: 0.01, stop: sx });
   const AS = 0.6; // escala del brazo
   const L1 = 7 * AS, L2 = 6 * AS, PIV = 2.6 * AS;
   const arm = robotArm(k);
@@ -83,10 +83,10 @@ export function zoneMap(k: Kit): Zone {
   const tag = k.label('Juegos', { sub: '64,1 GB', height: 1.6 });
   tag.sprite.position.set(pallet.x, 9.6, pallet.z - 0.6);
   g.add(tag.sprite);
-  const fixer = k.models.character('worker', 2, ['Fixing'], { offset: 0.2 });
+  const fixer = k.models.character('worker', i, ['Fixing'], { offset: 0.2 });
   fixer.obj.position.set(sx + 2.4, 0, -5.4);
   fixer.obj.rotation.y = -1.9;
-  const boss = k.models.character('manager', 2, ['Agree'], { offset: 0.7 });
+  const boss = k.models.character('manager', i, ['Agree'], { offset: 0.7 });
   boss.obj.position.set(sx - 3.6, 0, -2.2);
   boss.obj.rotation.y = 2.4;
   g.add(fixer.obj, boss.obj);

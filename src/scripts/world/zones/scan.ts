@@ -8,8 +8,8 @@ import { spurFrame } from '../factory/conveyor';
 import { screen as makeScreen, station } from '../factory/station';
 
 // ---------- 1 · nave de escaneo: un pórtico recorre y el treemap de cajas crece ----------
-export function zoneScan(k: Kit): Zone {
-  const dep = department(k, 1, 'Nave 1 · Escaneo', 'recepción del disco');
+export function zoneScan(k: Kit, i: number): Zone {
+  const dep = department(k, i, `Nave ${i} · Escaneo`, 'recepción del disco');
   const { g } = dep;
   const S = 40;
   const rand = rng(11);
@@ -65,9 +65,9 @@ export function zoneScan(k: Kit): Zone {
 
   // ---------- estación de primer plano: túnel de rayos X en el ramal ----------
   // la parada es el centro del túnel
-  const sx = spurFrame(1).mid;
+  const sx = spurFrame(i).mid;
   const stopX = sx;
-  const st = station(k, g, 1, { T: 3.4, hold: 1.4, out: 2.2, stop: sx });
+  const st = station(k, g, i, { T: 3.4, hold: 1.4, out: 2.2, stop: sx });
   const xray = k.models.prop('xray', 1.45);
   xray.position.set(sx, 0.32, 0);
   const plinthX = k.box(10.8, 0.32, 1.9, k.mat('steel', 0, { roughness: 0.5, metalness: 0.4 }));
@@ -113,9 +113,9 @@ export function zoneScan(k: Kit): Zone {
   };
 
   // operario en el mando del túnel y supervisora mirando la pantalla
-  const op = k.models.character('worker', 1, ['Interact']);
+  const op = k.models.character('worker', i, ['Interact']);
   op.obj.position.set(sx + 3.6, 0, -1.7);
-  const boss = k.models.character('manager', 1, ['Agree'], { offset: 0.4 });
+  const boss = k.models.character('manager', i, ['Agree'], { offset: 0.4 });
   boss.obj.position.set(sx - 4.6, 0, -1.6);
   boss.obj.rotation.y = 2.3;
   const ctrl = k.models.prop('monitor', 1.6);

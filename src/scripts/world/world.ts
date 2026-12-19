@@ -11,11 +11,14 @@ import { zoneTraffic } from './zones/traffic';
 import { zoneDev } from './zones/dev';
 import { zoneDupes } from './zones/dupes';
 import { zoneClean } from './zones/clean';
+import { zoneSearch } from './zones/search';
+import { zonePhotos } from './zones/photos';
+import { zonePerf } from './zones/perf';
 
 export { ZONES };
 export type { Zone };
 
-/** El campus: patio de entrada, seis naves, cintas entre ellas y parque industrial alrededor. */
+/** El campus: patio de entrada, nueve bahías, cintas entre ellas y parque industrial alrededor. */
 export class World {
   kit: Kit;
   scene: THREE.Scene;
@@ -53,7 +56,9 @@ export class World {
     this.buildGround();
     this.buildPark();
     const k = this.kit;
-    this.zones.push(zoneHero(k), zoneScan(k), zoneMap(k), zoneTraffic(k), zoneDev(k), zoneDupes(k), zoneClean(k), { update: () => {} });
+    // mismo orden que sections.ts: cada zona recibe su índice
+    const bays = [zoneScan, zoneMap, zoneSearch, zoneTraffic, zoneDev, zoneDupes, zonePhotos, zoneClean, zonePerf];
+    this.zones.push(zoneHero(k), ...bays.map((z, i) => z(k, i + 1)), { update: () => {} });
     this.systems.push(conveyors(k));
     this.workers = new Workers(k, k.workers);
     this.ps = this.zones.map(() => 0);
@@ -119,9 +124,9 @@ export class World {
 
   // ---------- base ----------
   private buildGround() {
-    const g = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1600), this.kit.mat('ground', 0, { roughness: 1 }));
+    const g = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1900), this.kit.mat('ground', 0, { roughness: 1 }));
     g.rotation.x = -Math.PI / 2;
-    g.position.set(0, -0.02, -250);
+    g.position.set(0, -0.02, -350);
     g.receiveShadow = true;
     this.scene.add(g);
   }
@@ -129,7 +134,7 @@ export class World {
   /** parque industrial: galpones bajos, silos y chimeneas, despejando patios, cintas y cámara */
   private buildPark() {
     const rand = rng(7);
-    const tiles = slice({ x: -220, y: -640, w: 440, h: 800 }, rand, this.opts.mobile ? 70 : 46);
+    const tiles = slice({ x: -220, y: -860, w: 440, h: 1020 }, rand, this.opts.mobile ? 70 : 46);
     const belts = routeSamples();
     const keep: { r: Rect; h: number; shade: number }[] = [];
     const silos: { x: number; z: number; r: number; h: number }[] = [];
@@ -210,12 +215,12 @@ export class World {
 
   private buildDust() {
     const rand = rng(3);
-    const n = 900;
+    const n = 1200;
     const pos = new Float32Array(n * 3);
     for (let i = 0; i < n; i++) {
       pos[i * 3] = (rand() - 0.5) * 260;
       pos[i * 3 + 1] = 4 + rand() * 70;
-      pos[i * 3 + 2] = 40 - rand() * 580;
+      pos[i * 3 + 2] = 40 - rand() * 780;
     }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));

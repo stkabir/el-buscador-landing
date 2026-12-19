@@ -7,8 +7,8 @@ import { CRATE_Y, spurFrame } from '../factory/conveyor';
 import { arc, station } from '../factory/station';
 
 // ---------- 6 · despacho: el operario confirma y las cajas van al contenedor ----------
-export function zoneClean(k: Kit): Zone {
-  const dep = department(k, 6, 'Nave 6 · Despacho', 'tú confirmas');
+export function zoneClean(k: Kit, i: number): Zone {
+  const dep = department(k, i, `Nave ${i} · Despacho`, 'tú confirmas');
   const { g } = dep;
   // contenedor-papelera
   const bin = new THREE.Group();
@@ -33,9 +33,9 @@ export function zoneClean(k: Kit): Zone {
   g.add(freedLabel.sprite);
 
   // ---------- estación de primer plano: puesto de despacho con el botón Confirmar ----------
-  const sf = spurFrame(6);
+  const sf = spurFrame(i);
   const sx = sf.mid;
-  const st = station(k, g, 6, { T: 2.6, hold: 0.01, out: 2.6, stop: sx });
+  const st = station(k, g, i, { T: 2.6, hold: 0.01, out: 2.6, stop: sx });
   const bench = k.models.prop('bench', 1.5);
   bench.position.set(sx - 0.6, 0, -3.6);
   g.add(bench);
@@ -48,9 +48,9 @@ export function zoneClean(k: Kit): Zone {
   const btnLabel = k.label('Confirmar', { sub: 'nada se borra solo', tone: 'safe', height: 1.5 });
   btnLabel.sprite.position.set(sx + 2.6, 3.6, -1.7);
   g.add(btnLabel.sprite);
-  const op = k.models.character('worker', 6, ['Idle', 'Interact']);
+  const op = k.models.character('worker', i, ['Idle', 'Interact']);
   op.obj.position.set(sx + 2.6, 0, -2.9);
-  const boss = k.models.character('manager', 6, ['Agree'], { offset: 0.5 });
+  const boss = k.models.character('manager', i, ['Agree'], { offset: 0.5 });
   boss.obj.position.set(sx - 1.4, 0, -5.4);
   boss.obj.rotation.y = 0.5;
   g.add(op.obj, boss.obj);

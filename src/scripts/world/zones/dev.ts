@@ -7,8 +7,8 @@ import { CRATE_Y, spurFrame } from '../factory/conveyor';
 import { arc, station } from '../factory/station';
 
 // ---------- 4 · reciclaje dev: montañas de basura y una compactadora ----------
-export function zoneDev(k: Kit): Zone {
-  const dep = department(k, 4, 'Nave 4 · Reciclaje dev', 'lo que se regenera');
+export function zoneDev(k: Kit, i: number): Zone {
+  const dep = department(k, i, `Nave ${i} · Reciclaje dev`, 'lo que se regenera');
   const { g } = dep;
   const rand = rng(41);
   const piles: { name: string; sub: string; x: number; z: number; r: number; n: number; role: Role }[] = [
@@ -72,8 +72,8 @@ export function zoneDev(k: Kit): Zone {
 
   // ---------- estación de primer plano: la caja node_modules va a la trituradora ----------
   const T = 3.2;
-  const sf = spurFrame(4);
-  const st = station(k, g, 4, { T, hold: 0.01, out: 2.6, stop: sf.mid + 2 });
+  const sf = spurFrame(i);
+  const st = station(k, g, i, { T, hold: 0.01, out: 2.6, stop: sf.mid + 2 });
   const shredder = k.models.prop('shredder', 5);
   const mouth = new THREE.Vector3(sf.x0 - 1.6, 0.6, 0);
   shredder.position.copy(mouth);
@@ -93,10 +93,10 @@ export function zoneDev(k: Kit): Zone {
   const to = new THREE.Vector3(sf.x0 - 2.2, 1.8, -4.4);
   const pt = new THREE.Vector3();
   const edge = new THREE.Vector3(sf.x0 - 0.1, CRATE_Y, 0);
-  const fixer = k.models.character('worker', 4, ['Pushing'], { offset: 0.5 });
+  const fixer = k.models.character('worker', i, ['Pushing'], { offset: 0.5 });
   fixer.obj.position.set(sf.mid + 0.4, 0, -1.9);
   fixer.obj.rotation.y = -Math.PI / 2;
-  const boss = k.models.character('manager', 4, ['Agree'], { offset: 0.3 });
+  const boss = k.models.character('manager', i, ['Agree'], { offset: 0.3 });
   boss.obj.position.set(sf.x0 + 1.2, 0, -4.2);
   boss.obj.rotation.y = -0.6;
   g.add(fixer.obj, boss.obj);

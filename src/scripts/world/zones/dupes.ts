@@ -6,8 +6,8 @@ import { spurFrame } from '../factory/conveyor';
 import { arc, station } from '../factory/station';
 
 // ---------- 5 · duplicados: pares unidos por arcos que se funden ----------
-export function zoneDupes(k: Kit): Zone {
-  const dep = department(k, 5, 'Nave 5 · Duplicados', 'comparación BLAKE3');
+export function zoneDupes(k: Kit, i: number): Zone {
+  const dep = department(k, i, `Nave ${i} · Duplicados`, 'comparación BLAKE3');
   const { g } = dep;
   const pairs: [number, number, number, number, number, number][] = [
     // ax, az, bx, bz, size, height
@@ -43,8 +43,8 @@ export function zoneDupes(k: Kit): Zone {
 
   // ---------- estación de primer plano: balanza con dos cajas gemelas ----------
   const T = 5;
-  const sx = spurFrame(5).mid;
-  const st = station(k, g, 5, { T: 3, hold: 0.6, out: 2.4, stop: sx });
+  const sx = spurFrame(i).mid;
+  const st = station(k, g, i, { T: 3, hold: 0.6, out: 2.4, stop: sx });
   const steel = k.mat('steel', 0, { roughness: 0.35, metalness: 0.6 });
   const brass = k.mat('review', 0.15, { roughness: 0.3, metalness: 0.7 });
   const bal = new THREE.Group();
@@ -84,10 +84,10 @@ export function zoneDupes(k: Kit): Zone {
   g.add(bin);
   const fly = new THREE.Vector3();
   const binTop = binPos.clone().setY(2.2);
-  const op = k.models.character('worker', 5, ['Interact'], { offset: 0.6 });
+  const op = k.models.character('worker', i, ['Interact'], { offset: 0.6 });
   op.obj.position.set(sx - 4.9, 0, -2.2);
   op.obj.rotation.y = 1.9;
-  const boss = k.models.character('manager', 5, ['Agree'], { offset: 0.2 });
+  const boss = k.models.character('manager', i, ['Agree'], { offset: 0.2 });
   boss.obj.position.set(sx + 1.6, 0, -1.9);
   boss.obj.rotation.y = -2.2;
   g.add(op.obj, boss.obj);

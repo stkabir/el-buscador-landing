@@ -14,30 +14,38 @@ export const BAY_W = 84; // ancho de la nave
 export const BAY_CX = 6; // la nave se corre a +x para dejar el pasillo de la cinta
 export const HALL_Z0 = -40; // muro frontal de la nave
 export const BELT_X = 34; // eje de la cinta principal
+/** bahías de la nave, una por sección entre el patio y la vista aérea */
+export const BAYS = 9;
 const bayZ = (i: number) => HALL_Z0 - BAY_D / 2 - (i - 1) * BAY_D;
-export const HALL_Z1 = HALL_Z0 - 6 * BAY_D; // muro del fondo
+export const HALL_Z1 = HALL_Z0 - BAYS * BAY_D; // muro del fondo
 
 /** Centros de cada zona (x, z). Mismo índice que sections.ts. */
 export const ZONES: [number, number][] = [
   [0, 0], // inicio: patio de entrada, plato del disco
   [0, bayZ(1)], // bahía 1 · escaneo
   [0, bayZ(2)], // bahía 2 · clasificación
-  [0, bayZ(3)], // bahía 3 · control de calidad
-  [0, bayZ(4)], // bahía 4 · reciclaje dev
-  [0, bayZ(5)], // bahía 5 · duplicados
-  [0, bayZ(6)], // bahía 6 · despacho
+  [0, bayZ(3)], // bahía 3 · búsqueda
+  [0, bayZ(4)], // bahía 4 · control de calidad
+  [0, bayZ(5)], // bahía 5 · reciclaje dev
+  [0, bayZ(6)], // bahía 6 · duplicados
+  [0, bayZ(7)], // bahía 7 · fotos similares
+  [0, bayZ(8)], // bahía 8 · despacho
+  [0, bayZ(9)], // bahía 9 · rendimiento
   [0, (HALL_Z0 + HALL_Z1) / 2], // descarga: vista aérea de la nave entera
 ];
 
 /** Zócalo (ancho, fondo) de cada zona: el área de trabajo del departamento. */
 export const PLINTH: [number, number][] = [
   [48, 48], // el plato del hero (radio 24)
-  [44, 44],
-  [50, 50],
-  [46, 46],
-  [50, 44],
-  [48, 40],
-  [52, 44],
+  [44, 44], // escaneo
+  [50, 50], // clasificación
+  [46, 44], // búsqueda
+  [46, 46], // control de calidad
+  [50, 44], // reciclaje dev
+  [48, 40], // duplicados
+  [46, 42], // fotos similares
+  [52, 44], // despacho
+  [48, 44], // rendimiento
 ];
 
 export type Role = keyof Pick<

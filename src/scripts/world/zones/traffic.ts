@@ -7,8 +7,8 @@ import { spurFrame } from '../factory/conveyor';
 import { BOX, BOX_H, station } from '../factory/station';
 
 // ---------- 3 · control de calidad: inspectores sellan Seguro / Revisar / No tocar ----------
-export function zoneTraffic(k: Kit): Zone {
-  const dep = department(k, 3, 'Nave 3 · Control de calidad', 'cada caja, con su motivo');
+export function zoneTraffic(k: Kit, i: number): Zone {
+  const dep = department(k, i, `Nave ${i} · Control de calidad`, 'cada caja, con su motivo');
   const { g } = dep;
   const S = 42;
   const rand = rng(31);
@@ -63,8 +63,8 @@ export function zoneTraffic(k: Kit): Zone {
 
   // ---------- estación de primer plano: báscula, inspector y etiqueta por caja ----------
   const T = 3.6;
-  const sx = spurFrame(3).mid;
-  const st = station(k, g, 3, { T, hold: 1.8, out: 2.4, stop: sx });
+  const sx = spurFrame(i).mid;
+  const st = station(k, g, i, { T, hold: 1.8, out: 2.4, stop: sx });
   const order: ('safe' | 'review' | 'keep')[] = ['safe', 'review', 'safe', 'keep', 'safe', 'review'];
   const tagMats = { safe: k.mat('safe', 0.8), review: k.mat('review', 0.8), keep: k.mat('keep', 0.8) };
   const tagGeo = new THREE.PlaneGeometry(0.75, 0.4);
@@ -95,12 +95,12 @@ export function zoneTraffic(k: Kit): Zone {
   });
   beacon.position.set(sx - 1.8, 0, -1.6);
   g.add(beacon);
-  const insp = k.models.character('worker', 3, ['Interact'], { offset: 0.3 });
+  const insp = k.models.character('worker', i, ['Interact'], { offset: 0.3 });
   insp.obj.position.set(sx + 0.6, 0, -3.1);
   const board = k.models.prop('clipboard', 2);
   board.position.set(sx - 3.3, 1.55, -2.6);
   board.rotation.set(-0.3, 0.6, 0);
-  const boss = k.models.character('manager', 3, ['Agree'], { offset: 0.1 });
+  const boss = k.models.character('manager', i, ['Agree'], { offset: 0.1 });
   boss.obj.position.set(sx - 3.6, 0, -3.2);
   boss.obj.rotation.y = 0.7;
   g.add(insp.obj, board, boss.obj);

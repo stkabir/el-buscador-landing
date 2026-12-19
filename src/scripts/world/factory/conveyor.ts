@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { BELT_X, HALL_Z0, HALL_Z1, PLINTH, ZONES, type Kit, type Role, type Zone } from '../kit';
+import { BAYS, BELT_X, HALL_Z0, HALL_Z1, PLINTH, ZONES, type Kit, type Role, type Zone } from '../kit';
 import { rng } from '../palette';
 
 /** altura de la cinta: a la cintura de los operarios (≈1 m) */
@@ -35,7 +35,7 @@ export function spurFrame(i: number) {
 
 /** Ramales: en cada estación una cinta corta lleva cajas de la principal al departamento. */
 function spurs() {
-  return [1, 2, 3, 4, 5, 6].map((i) => {
+  return Array.from({ length: BAYS }, (_, j) => j + 1).map((i) => {
     const [, zz] = ZONES[i];
     const { x0, x1 } = spurFrame(i);
     return new THREE.LineCurve3(new THREE.Vector3(x1, BELT_Y, zz), new THREE.Vector3(x0, BELT_Y, zz));

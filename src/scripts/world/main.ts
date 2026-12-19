@@ -4,6 +4,7 @@ import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { World, ZONES } from './world';
+import { BAYS, HALL_Z0, HALL_Z1 } from './kit';
 import { spurFrame } from './factory/conveyor';
 import { clamp01, currentTheme, palettes, range, smooth, type ThemeName } from './palette';
 
@@ -29,6 +30,9 @@ const station = (i: number, tune: Partial<Shot> = {}): Shot => {
   };
 };
 
+const MID = (HALL_Z0 + HALL_Z1) / 2;
+const AIR = 300 * (BAYS / 6) * 0.95;
+
 const SHOTS: Shot[] = [
   // patio: vista general y luego de frente al portón de la nave
   { a: [0, 30, 64], la: [0, 7, 0], b: [27, 11, -4], lb: [34, 4, -40] },
@@ -38,7 +42,11 @@ const SHOTS: Shot[] = [
   station(4),
   station(5),
   station(6),
-  { a: [60, 300, 40], la: [6, 0, -226], b: [40, 330, 20], lb: [6, 0, -230], abs: true },
+  station(7),
+  station(8),
+  station(9),
+  // vista aérea: la nave entera, más alto cuanto más larga
+  { a: [70, AIR, 60], la: [6, 0, MID + 4], b: [46, AIR * 1.1, 30], lb: [6, 0, MID], abs: true },
 ];
 
 function buildPath(mobile: boolean) {
