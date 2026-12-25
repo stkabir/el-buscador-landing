@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Logo from '../components/Logo.astro';
-import { sections, REPO, DOWNLOAD } from '../data/sections';
+import { sections, faqs, REPO, DOWNLOAD } from '../data/sections';
 import credits from '../data/model-credits.json';
 
 const toneClass = {
@@ -74,7 +74,7 @@ const toneClass = {
           class:list={[
             'step absolute inset-x-4 bottom-[max(env(safe-area-inset-bottom),1.25rem)] sm:inset-x-auto sm:left-8 md:left-14',
             'sm:top-1/2 sm:bottom-auto sm:w-[min(30rem,42vw)] sm:-translate-y-1/2',
-            i === 0 && 'sm:w-[min(36rem,48vw)]',
+            i === 0 && 'is-on sm:w-[min(36rem,48vw)]',
           ]}
           aria-labelledby={`${s.id}-t`}
         >
@@ -170,6 +170,26 @@ const toneClass = {
 
   <!-- Pista de scroll: su altura define la duración del vuelo -->
   <div id="track" style={`height:${sections.length * 140}svh`} aria-hidden="true"></div>
+
+  <!-- Va después de la pista, así no cambia la duración del vuelo -->
+  <section id="preguntas" class="relative z-[25] border-t border-line bg-bg px-4 py-20 sm:px-8 sm:py-28" aria-labelledby="preguntas-t">
+    <div class="mx-auto grid max-w-5xl gap-10 md:grid-cols-[1fr_1.6fr]">
+      <h2 id="preguntas-t" class="text-3xl leading-[1.05] font-bold tracking-tight text-balance sm:text-5xl">Antes de descargar.</h2>
+      <div class="divide-y divide-line border-y border-line">
+        {
+          faqs.map((f) => (
+            <details class="group">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-lg font-semibold tracking-tight [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span class="shrink-0 text-2xl leading-none text-accent transition-transform duration-300 group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p class="pb-6 leading-relaxed text-muted text-pretty">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
   <footer class="relative z-[25] border-t border-line bg-bg px-4 py-12 sm:px-8">
     <div class="mx-auto flex max-w-5xl flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">

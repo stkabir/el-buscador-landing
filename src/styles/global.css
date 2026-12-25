@@ -101,6 +101,12 @@ body {
 .step.is-on {
   visibility: visible;
 }
+/* La portada se lee desde el primer pintado, sin esperar al mundo 3D.
+   main.ts pone opacity y transform en línea al arrancar y toma el control. */
+.step:first-child {
+  opacity: 1;
+  transform: none;
+}
 .no-webgl .step {
   /* sin WebGL: los pasos fluyen como página normal */
   position: relative !important;

@@ -33,6 +33,14 @@ const jsonLd = {
   license: 'https://www.gnu.org/licenses/gpl-3.0.html',
   downloadUrl: DOWNLOAD,
   codeRepository: REPO,
+  // Misma entidad que declara staytruemx.com.
+  publisher: {
+    '@type': 'Organization',
+    '@id': 'https://staytruemx.com/#studio',
+    name: 'Stay True Digital Studio',
+    alternateName: 'Stay True',
+    url: 'https://staytruemx.com/',
+  },
   sameAs: [REPO],
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
   featureList: [

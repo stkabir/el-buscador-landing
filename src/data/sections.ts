@@ -109,3 +109,31 @@ export const sections: Section[] = [
     cta: true,
   },
 ];
+
+// Preguntas al final del recorrido. Cada respuesta se entiende sola, sin leer el resto de la página.
+export const faqs: { q: string; a: string }[] = [
+  {
+    q: '¿Qué es El Buscador?',
+    a: 'El Buscador es un analizador de disco gratuito y de código abierto para Windows 10 y 11. Escanea tus discos, muestra qué carpetas y archivos ocupan más espacio y explica qué puedes borrar con seguridad. También encuentra archivos duplicados, fotos parecidas y basura de desarrollo. Lo hace Stay True.',
+  },
+  {
+    q: '¿El Buscador borra archivos por su cuenta?',
+    a: 'No. Tú confirmas cada limpieza. El Buscador manda los archivos a la papelera o, en las cachés, ejecuta el comando oficial de la herramienta, que te muestra antes.',
+  },
+  {
+    q: '¿Puedo borrar la carpeta node_modules?',
+    a: 'Casi siempre: se vuelve a crear al instalar las dependencias del proyecto. El Buscador encuentra tus carpetas node_modules, .next, dist y cachés, y marca cada una como Seguro, Revisar o No tocar, con el motivo. Lo que git rastrea nunca se marca como seguro.',
+  },
+  {
+    q: '¿Es gratis?',
+    a: 'Sí. El Buscador es gratis y de código abierto, con licencia GPL-3.0. El código y todas las versiones están en GitHub. Sigue en desarrollo.',
+  },
+  {
+    q: '¿Se conecta a internet?',
+    a: 'Solo para preguntar a GitHub si hay una versión nueva. Nada se instala sin tu clic, y cada actualización se verifica con una firma.',
+  },
+  {
+    q: '¿En qué equipos funciona?',
+    a: 'En computadoras con Windows 10 u 11, en español e inglés. Escanea cualquier disco fijo. Si lo abres como administrador, lee el índice NTFS y termina en segundos.',
+  },
+];
